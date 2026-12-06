@@ -20,6 +20,13 @@ jobs:
     steps:
       - id: checkout
         uses: actions/checkout@v7
+      - name: Cache apt packages
+        uses: actions/cache@v4
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-apt-${{ hashFiles('.github/workflows/test-pr.yml') }}
+          restore-keys: |
+            ${{ runner.os }}-apt-
       - name: Install dependencies
         run: |
           apt update -qq
